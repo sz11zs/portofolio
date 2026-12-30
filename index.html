@@ -219,6 +219,12 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){
   .hero-grid,.about-grid,.contact-grid,.band-grid{grid-template-columns:1fr}
+  /* O meni na mobitelu: naslov, pa sadržaj, pa video avatara na dnu */
+  .about-grid{row-gap:0}
+  .about-text{display:contents}
+  #about-title{order:1}
+  .about-col{order:4;margin:40px 0 0}
+  .about-text>:not(#about-title){order:3}
   .avatar-wrap{--s:.8}
   .work{grid-template-columns:1fr 1fr}.contact-wrap{padding:32px 24px}
 }
@@ -423,7 +429,7 @@ body{background:#fff}
         <button type="button" class="play play-icon" id="playBtn" aria-label="Poslušaj me" title="Poslušaj me"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
         <p class="caption sr-only" id="cap"><span data-i18n="cap">„Dobro došli na moj portfolio! Uživajte u istraživanju i povežimo se.”</span></p>
       </div>
-      <div>
+      <div class="about-text">
         <h2 id="about-title" data-i18n="aboutTitle">Spoj vizualne umjetnosti, korisničkog iskustva i tehnologije</h2>
         <div class="points">
           <div>
