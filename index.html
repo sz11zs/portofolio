@@ -389,7 +389,7 @@ body{background:#fff}
       <div>
         <span class="eyebrow" data-i18n="eyebrow">Dobro došli u moj svijet</span>
         <h1 id="hero-title"><span data-i18n="h1a">Bok, ja sam</span> <span class="accent">Josipa</span></h1>
-        <p class="role"><span class="sr-only" data-i18n="roleAll">UX/UI dizajnerica i Webflow developerica</span><span aria-hidden="true"><span id="typed"></span><span class="cursor">|</span></span></p>
+        <p class="role"><span data-i18n="roleAll">UX/UI dizajnerica i Webflow developerica</span></p>
         <p class="lead" data-i18n="lead">Dizajniram i izrađujem web stranice – od prve skice u Figmi do objave. Spajam oko za vizualno, stečeno u visual merchandisingu, s jasnim i jednostavnim korisničkim iskustvom.</p>
         <div class="find">
           <span class="find-label" data-i18n="find">Pronađite me na</span>
@@ -705,10 +705,9 @@ function setLang(l){
   document.querySelectorAll('[data-i18n-alt]').forEach(el=>{if(d[el.dataset.i18nAlt])el.alt=d[el.dataset.i18nAlt]});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   document.querySelectorAll('.error').forEach(e=>e.textContent=''); document.getElementById('form-msg').innerHTML='';
-  try{localStorage.setItem('lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-{let s=null; try{s=localStorage.getItem('lang')}catch(e){} setLang(s==='hr'?'hr':'en')}
+setLang('en');
 
 
 // talking avatar
@@ -724,24 +723,6 @@ pb.addEventListener('click',()=>{ if(v.paused){v.muted=false;v.play().then(()=>{
 v.addEventListener('ended',()=>{v.currentTime=0;setBtn(false);0});
 
 
-// typewriter u heru
-(function(){
-  const el=document.getElementById('typed'); if(!el) return;
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i=0,j=0,del=false,curLang=null;
-  function tick(){
-    const roles=T[lang].roles;
-    if(curLang!==lang){curLang=lang;i=0;j=0;del=false;}
-    if(reduce){el.textContent=roles[0];return setTimeout(tick,500);}
-    const w=roles[i%roles.length];
-    j+=del?-1:1; el.textContent=w.slice(0,j);
-    let d=del?45:95;
-    if(!del&&j===w.length){del=true;d=1600}
-    else if(del&&j===0){del=false;i++;d=350}
-    setTimeout(tick,d);
-  }
-  tick();
-})();
 
 // mobile menu
 const mb=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
