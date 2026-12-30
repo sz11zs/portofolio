@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .menu-btn{display:none}
 
 .hero{padding:64px 0 72px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
 .eyebrow{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--primary);margin-bottom:16px}
 h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.1;margin:0 0 20px;letter-spacing:-1px}
 h1 .accent{color:var(--primary)}
@@ -62,14 +62,12 @@ h1 .accent{color:var(--primary)}
 .btn-light{background:#fff;color:var(--primary);border-color:#fff}
 .btn-outline-light{color:#fff;border-color:#fff;background:transparent}
 
-.avatar-wrap{position:relative;display:flex;justify-content:center;align-items:flex-end;height:460px}
-.circle{position:absolute;bottom:0;left:50%;width:380px;height:380px;transform:translateX(-50%);border-radius:50%;background:var(--primary)}
-.ring{position:absolute;bottom:-18px;left:50%;width:430px;height:430px;transform:translateX(-50%);border-radius:50%;border:2px dotted #adc0cd}
 .dots{position:absolute;width:90px;height:90px;background-image:radial-gradient(#c4d2dc 2px,transparent 2.5px);background-size:16px 16px}
-.dots.d1{top:10px;left:4%}.dots.d2{bottom:30px;right:0}
-.avatar{position:relative;width:auto;height:450px;margin-bottom:6px;transform-origin:50% 100%;animation:grow 1.3s cubic-bezier(.34,1.56,.64,1) .2s both, breathe 4s ease-in-out 1.8s infinite}
-.bubble{position:absolute;top:40px;left:calc(50% + 60px);background:#fff;color:var(--text);font-weight:700;padding:10px 16px;border-radius:16px 16px 16px 4px;box-shadow:var(--shadow);white-space:nowrap;animation:pop .5s 1.4s both}
-.bubble .wave{display:inline-block;transform-origin:70% 70%;animation:wave 1.2s 2.1s 2}
+/* hero desno: svijetli blob + avatar (od glave do struka) */
+.avatar-wrap{--s:1;position:relative;align-self:end;margin-bottom:-72px;height:calc(520px * var(--s))}
+.hero-stage{position:absolute;left:50%;bottom:0;width:560px;height:520px;transform:translateX(-50%) scale(var(--s));transform-origin:50% 100%;overflow:hidden}
+.hero-blob{position:absolute;left:50%;top:48px;width:470px;height:500px;margin-left:-235px;background:#e8edf7;border-radius:46% 54% 42% 58% / 52% 40% 60% 48%}
+.hero-avatar{position:absolute;top:0;left:50%;height:1276px;width:auto;max-width:none;transform:translateX(-34%)}
 @keyframes walkIn{0%{transform:translateX(120%);opacity:0}15%{opacity:1}20%{transform:translateX(90%) translateY(-6px)}30%{transform:translateX(70%)}40%{transform:translateX(52%) translateY(-6px)}50%{transform:translateX(36%)}60%{transform:translateX(22%) translateY(-6px)}70%{transform:translateX(11%)}80%{transform:translateX(4%) translateY(-4px)}100%{transform:none}}
 @keyframes grow{0%{transform:scale(.04);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes breathe{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.008)}}
@@ -215,9 +213,10 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){
   .hero-grid,.about-grid,.contact-grid,.band-grid{grid-template-columns:1fr}
-  .avatar-wrap{height:400px}.circle{width:320px;height:320px}.ring{width:360px;height:360px}.avatar{width:auto;height:380px}
+  .avatar-wrap{--s:.8}
   .work{grid-template-columns:1fr 1fr}.contact-wrap{padding:32px 24px}
 }
+@media (max-width:560px){.avatar-wrap{--s:.68}}
 @media (max-width:720px){
   .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;cursor:pointer;order:3}
   .nav ul{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 16px;margin:0}
@@ -226,7 +225,6 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   .lang{border-left:0;padding-left:0}
   .cards,.work{grid-template-columns:1fr}
   section{padding:64px 0}
-  .bubble{left:calc(50% + 30px)}
 }
 
 /* ===== Plava tema u dvije nijanse ===== */
@@ -252,8 +250,6 @@ h1 .accent{color:var(--accent)}
 .icon-link{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid var(--on-line);color:#fff;transition:background .2s}
 .icon-link:hover{background:rgba(255,255,255,.2)}
 .icon-link svg{width:20px;height:20px}
-.circle{background:var(--shade-b)}
-.ring{border-color:rgba(255,255,255,.35)}
 .dots{background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.5px)}
 .tools li{background:rgba(255,255,255,.12);color:#fff}
 .card{background:rgba(255,255,255,.07);border-color:var(--on-line);box-shadow:none;color:#fff}
@@ -321,8 +317,6 @@ header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .shade-a .find-label{color:var(--muted)}
 .shade-a .icon-link{background:#e9f0f4;border-color:var(--line);color:var(--blue)}
 .shade-a .icon-link:hover{background:#d7e3ea}
-.shade-a .circle{background:var(--blue)}
-.shade-a .ring{border-color:#adc0cd}
 .shade-a .dots{background-image:radial-gradient(#c4d2dc 2px,transparent 2.5px)}
 .shade-a .card{background:#fff;border-color:var(--line);box-shadow:var(--shadow);color:var(--text)}
 .shade-a .card svg{color:var(--blue)}
@@ -401,9 +395,10 @@ body{background:#fff}
         </div>
       </div>
       <div class="avatar-wrap" aria-hidden="true">
-        <div class="dots d1"></div><div class="dots d2"></div><div class="ring"></div><div class="circle"></div>
-        <div class="bubble"><span data-i18n="hi">Bok!</span> <span class="wave">👋</span></div>
-        <img class="avatar" src="avatar.png" alt="">
+        <div class="hero-stage">
+          <div class="hero-blob"></div>
+          <img class="hero-avatar" src="avatar.png" alt="">
+        </div>
       </div>
     </div>
   </section>
