@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josipa Filipović – UX/UI dizajn i Webflow</title>
-<meta name="description" content="Josipa Filipović – UX/UI dizajnerica i Webflow developerica. Dizajniram i izrađujem web stranice, od skice u Figmi do objave.">
-<meta property="og:title" content="Josipa Filipović – UX/UI dizajn i Webflow">
-<meta property="og:description" content="Dizajniram i izrađujem web stranice, od skice u Figmi do objave.">
-<meta property="og:image" content="https://josipa-portofolio.netlify.app/avatar.png">
-<meta property="og:url" content="https://josipa-portofolio.netlify.app/">
+<meta name="description" content="Josipa Filipović – UX/UI designer and Webflow developer. I design and build websites, from the first Figma sketch to launch.">
+<meta property="og:title" content="Josipa Filipović – UX/UI design &amp; Webflow">
+<meta property="og:description" content="I design and build websites, from the first Figma sketch to launch.">
+<meta property="og:image" content="https://josipa-portfolio.netlify.app/avatar.png">
+<meta property="og:url" content="https://josipa-portfolio.netlify.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://josipa-portofolio.netlify.app/">
+<link rel="canonical" href="https://josipa-portfolio.netlify.app/">
 <meta name="theme-color" content="#0F2A3D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,6 +68,12 @@ h1 .accent{color:var(--primary)}
 .hero-stage{position:absolute;left:50%;bottom:0;width:560px;height:520px;transform:translateX(-50%) scale(var(--s));transform-origin:50% 100%;overflow:hidden}
 .hero-blob{position:absolute;left:50%;top:48px;width:470px;height:500px;margin-left:-235px;background:#e8edf7;border-radius:46% 54% 42% 58% / 52% 40% 60% 48%}
 .hero-avatar{position:absolute;top:0;left:50%;height:1276px;width:auto;max-width:none;transform:translateX(-34%)}
+@media (min-width:901px){ /* desktop: avatar i blob ~20 % veći, vrh glave u ravnini s naslovom */
+  .avatar-wrap{height:560px}
+  .hero-stage{width:640px;height:560px}
+  .hero-avatar{height:1531px}
+  .hero-blob{top:58px;width:564px;height:600px;margin-left:-282px}
+}
 @keyframes walkIn{0%{transform:translateX(120%);opacity:0}15%{opacity:1}20%{transform:translateX(90%) translateY(-6px)}30%{transform:translateX(70%)}40%{transform:translateX(52%) translateY(-6px)}50%{transform:translateX(36%)}60%{transform:translateX(22%) translateY(-6px)}70%{transform:translateX(11%)}80%{transform:translateX(4%) translateY(-4px)}100%{transform:none}}
 @keyframes grow{0%{transform:scale(.04);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes breathe{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.008)}}
@@ -278,11 +284,11 @@ footer{background:var(--shade-b);border-color:var(--on-line);color:var(--on-mute
 /* ===== Svi gumbi iste veličine ===== */
 .btn,.play{width:240px;min-height:52px;height:52px;padding:0 20px;border-radius:8px;font-size:1rem;font-weight:700;justify-content:center;border-width:2px}
 .btn-primary,.btn-light,form .btn{background:#fff;color:#0A1D2B;border-color:#fff}
-.btn-primary:hover,.btn-light:hover,form .btn:hover{background:var(--accent);border-color:var(--accent);color:#1d2140}
+.btn-primary:hover,.btn-light:hover,form .btn:hover{background:#e9f0f4;border-color:#e9f0f4;color:#0A1D2B}
 .btn-secondary,.btn-outline-light{background:transparent;color:#fff;border-color:#fff}
 .btn-secondary:hover,.btn-outline-light:hover{background:rgba(255,255,255,.12)}
 .play{background:#fff;color:var(--shade-a);border:2px solid #fff}
-.play:hover{background:var(--accent);border-color:var(--accent);color:#1d2140}
+.play:hover{background:#e9f0f4;border-color:#e9f0f4;color:#0A1D2B}
 form .btn{justify-self:start}
 @media (max-width:720px){
   .btn,.play{width:100%}
@@ -293,7 +299,7 @@ form .btn{justify-self:start}
 /* okrugli play/pause gumb ispod avatara */
 .play.play-icon{width:64px;height:64px;min-width:64px;min-height:64px;padding:0;border-radius:50%;align-self:center;gap:0}
 .play.play-icon{background:transparent;border-color:transparent;color:#fff}
-.play.play-icon:hover{background:transparent;border-color:transparent;color:var(--accent)}
+.play.play-icon:hover{background:transparent;border-color:transparent;color:#dde7ef}
 .play-icon svg{width:60px;height:60px}
 .play-icon .i-pause,.play-icon.is-playing .i-play{display:none}
 .play-icon.is-playing .i-pause{display:block}
@@ -337,6 +343,9 @@ header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .shade-a .direct svg{color:var(--blue)} .shade-a .direct a{color:var(--text)} .shade-a .social{color:var(--blue)}
 .shade-a .btn-primary,.shade-a form .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
 .shade-a .btn-primary:hover,.shade-a form .btn:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.shade-a .btn-secondary{background:#fff;color:var(--blue);border-color:var(--blue)}
+.shade-a .btn-secondary:hover{background:#e9f0f4}
+.hero-btns{margin-bottom:32px}
 
 footer{background:#fff;color:var(--muted);border-top:1px solid var(--line)}
 footer .social{color:var(--blue)}
@@ -388,6 +397,10 @@ body{background:#fff}
         <h1 id="hero-title"><span data-i18n="h1a">Bok, ja sam</span> <span class="accent">Josipa</span></h1>
         <p class="role"><span data-i18n="roleAll">UX/UI dizajnerica i Webflow developerica</span></p>
         <p class="lead" data-i18n="lead">Dizajniram i izrađujem web stranice – od prve skice u Figmi do objave. Spajam oko za vizualno, stečeno u visual merchandisingu, s jasnim i jednostavnim korisničkim iskustvom.</p>
+        <div class="btns hero-btns">
+          <a class="btn btn-primary" href="#radovi" data-i18n="heroBtn1">Pogledaj moje projekte</a>
+          <a class="btn btn-secondary" href="#kontakt" data-i18n="heroBtn2">Kontaktiraj me</a>
+        </div>
         <div class="find">
           <span class="find-label" data-i18n="find">Pronađite me na</span>
           <a class="icon-link" href="https://www.linkedin.com/in/josipa-filipovic-3658aa121/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
@@ -492,7 +505,7 @@ body{background:#fff}
           <ul class="chips" aria-label="Što sam radila" data-i18n-aria="flowLabel">
             <li data-i18n="pj1">UX istraživanje</li><li data-i18n="pj2">Figma prototip</li><li data-i18n="pj3">Testiranje</li><li>Vue.js</li><li>Laravel</li>
           </ul>
-          <h3>Piljarnica kod Šime</h3>
+          <h3 data-i18n="t0">Piljarnica kod Šime</h3>
           <p data-i18n="c0">Web aplikacija za naručivanje namirnica iz lokalnih trgovina, prilagođena starijim korisnicima. Prošla sam cijeli proces: istraživanje i persone, Figma prototip, testiranje s korisnicima i izradu aplikacije u Vue.js-u i Laravelu.</p>
           <div class="plinks">
             <a href="files/piljarnica-case-study.pdf" target="_blank" rel="noopener" data-i18n="cs0">Case study (PDF)<span class="sr-only"> – Piljarnica kod Šime, otvara se u novoj kartici</span> <span aria-hidden="true">↗</span></a>
@@ -612,7 +625,7 @@ const T = {
   skip:"Skip to content", navLabel:"Main navigation", menu:"Menu",
   nav1:"About", nav2:"Services", nav3:"Projects", nav4:"Contact",
   eyebrow:"Welcome to my world",
-  h1a:"Hi, I'm", roleAll:"UX/UI designer and Webflow developer", find:"Find me on",
+  h1a:"Hi, I'm", heroBtn1:"See my projects", heroBtn2:"Contact me", roleAll:"UX/UI designer and Webflow developer", find:"Find me on",
   roles:["UX/UI Designer","Webflow Developer","Web Designer"],
   lead:"I design and build websites – from the first Figma sketch to launch. I combine an eye for visuals, honed in visual merchandising, with a clear and simple user experience.",
   cta1:"See my work", cta2:"Get in touch", hi:"Hi!",
@@ -643,6 +656,7 @@ const T = {
   img0:"Piljarnica kod Šime: two mobile app screens with an illustrated fruit and vegetable stall and Sign up and Guest buttons",
   pj1:"UX research", pj2:"Figma prototype", pj3:"Testing",
   c0:"A web app for ordering groceries from local shops, designed for older users. I went through the whole process: research and personas, a Figma prototype, user testing, and building the app in Vue.js and Laravel.",
+  t0:"Šime's Greengrocer",
   cs0:"Case study (PDF)<span class='sr-only'> – Piljarnica kod Šime, opens in a new tab</span> <span aria-hidden='true'>↗</span>",
   fig0:"Figma prototype<span class='sr-only'> – Piljarnica kod Šime, opens in a new tab</span> <span aria-hidden='true'>↗</span>",
   gh0:"GitHub<span class='sr-only'> – Piljarnica kod Šime, opens in a new tab</span> <span aria-hidden='true'>↗</span>",
