@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -378,7 +378,7 @@ body{background:#fff}
       <li><a href="#kontakt" data-i18n="nav4">Kontakt</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Jezik / Language">
-      <button type="button" data-lang="hr" aria-pressed="true" lang="hr" aria-label="Hrvatski">HR</button><span class="sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="hr" aria-pressed="false" lang="hr" aria-label="Hrvatski">HR</button><span class="sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
     </div>
   </nav>
 </header>
@@ -708,7 +708,7 @@ function setLang(l){
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-try{const s=localStorage.getItem('lang'); if(s==='en')setLang('en')}catch(e){}
+{let s=null; try{s=localStorage.getItem('lang')}catch(e){} setLang(s==='hr'?'hr':'en')}
 
 
 // talking avatar
